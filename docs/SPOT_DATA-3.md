@@ -2,7 +2,7 @@
 
 **Instructions for Alan:** fill every `___`. Delete rows that don't belong, add rows I missed.
 Rows marked `(?)` are my guesses — confirm the spot exists or delete it.
-**Instructions for Claude Code:** this file + the URLs below are the Phase 0 source of truth.
+**Instructions for seeding:** this file + the URLs below are the Phase 0 source of truth.
 Convert to `scraper/seed/spots.json`. Ask Alan about anything ambiguous. Never invent values.
 
 ---

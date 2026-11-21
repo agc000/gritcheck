@@ -1,10 +1,10 @@
 # GritCheck — Hours + Baselines (Alan's ground truth, July 2026)
 
-**For Claude Code:** this file supersedes the blank Hours/Typical-pattern columns in SPOT_DATA-3.md.
+**Note:** this file supersedes the blank Hours/Typical-pattern columns in SPOT_DATA-3.md.
 Seed `spot_hours` and baseline/typical-pattern data from here. Every value is labeled by source:
 
 - **[ALAN]** — Alan's direct knowledge. Trust it, seed it.
-- **[ALAN, PARSED]** — Alan's data, reformatted by chat-Claude from a messy sheet. Confirm interpretation with Alan if load-bearing.
+- **[ALAN, PARSED]** — Alan's data, reformatted from a messy sheet. Confirm interpretation with Alan if load-bearing.
 - **[OFFICIAL]** — from UMBC/AOK Library published pages (July 2026). Reliable for structure (noise designations, 24h status), NOT for current hours.
 - **[UNVERIFIED]** — hypothesis or gap-fill. Mark as placeholder in the DB or leave null. Never present to users as fact.
 

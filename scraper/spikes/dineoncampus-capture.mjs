@@ -35,7 +35,7 @@ const text = (await page.textContent("body"))?.replace(/\s+/g, " ").slice(0, 400
 console.log("BODY:", text);
 
 writeFileSync(
-  "/private/tmp/claude-501/-Users-ac-Developer-gritcheck/e5d1a31e-3bcb-440c-9083-2de1c86c118c/scratchpad/dineoncampus-captures.json",
+  "dineoncampus-captures.json",
   JSON.stringify(captured, null, 2)
 );
 console.log("captured", captured.length, "API responses");

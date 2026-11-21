@@ -1,6 +1,6 @@
 # GritCheck — Build Plan
 
-**The canonical document for this project.** Every architectural decision, design rule, algorithm, and quality bar lives here. If a future session, model, or tool is about to do something that contradicts this document, the document wins — or Alan explicitly amends it. Do not re-derive decisions that are already made here.
+**The canonical document for this project.** Every architectural decision, design rule, algorithm, and quality bar lives here. If a future session or tool is about to do something that contradicts this document, the document wins — or Alan explicitly amends it. Do not re-derive decisions that are already made here.
 
 - **Product:** GritCheck — live campus conditions for UMBC. Answers one question: *"I'm on campus right now — where should I go?"*
 - **Owner:** Alan Calcarian (UMBC CIS, Dec 2028), solo builder. GitHub: `agc000`.
@@ -10,7 +10,7 @@
 
 ---
 
-## 0. Working agreement for Claude Code (read this first, every session)
+## 0. Working agreement (read this first, every session)
 
 1. **Read this document at the start of every session.** Then read only the phase being worked on.
 2. **One phase at a time. One task at a time.** Never start phase N+1 while phase N's quality gate is unmet.
@@ -1196,23 +1196,23 @@ Fixed cost: domain (~$15/yr). Everything else $0 at launch. Upgrade triggers, no
 | Post-novelty retention cliff (wk 2–4) | Dining as daily anchor; §7.3 engine; measure D7 and react, don't guess |
 | Trolling / false reports / sybil | Weighted voting outvotes lies; honest confidence labels; dual device+IP rate limits; flags + auto-hide; per-spot freeze switch; Turnstile as observed-abuse trigger (§5.5) |
 | Scraper breaks silently | Fixture tests + loud CI failure (§Phase 6) |
-| Scope creep | §1.4 + §10 are contractual; Claude Code agreement §0.3 |
+| Scope creep | §1.4 + §10 are contractual; working agreement §0.3 |
 | UMBC trademark friction | Original mascot (Grits ≠ Chip), "unofficial" footer, no UMBC logos; pitch SGA for blessing post-launch |
 
 ## 10. Post-traction unlocks (triggers, not promises)
 Historical "popular times" charts (≥3 wks of data) · Gym/RAC category (≥500 WAU or loud demand) · Web push "tell me when RAC empties" (≥1,000 installs) · LLM-derived consensus lines from comments (≥50 comments/spot — strong resume feature) · spot activity streams → chat (≥500 WAU **and** moderation plan) · Cloudflare Turnstile on updates (only if scripted abuse observed, §5.5) · native/Expo app (only if PWA install friction is provably the bottleneck) · contribution incentive system (design locked in §13; earliest start post-Phase-4, default post-v1.0.0) · other campuses (never before UMBC is won).
 
-## 11. Session prompts for Claude Code
-Phase kickoff: *"Read docs/BUILD_PLAN.md §0 and §Phase N. Restate the phase's exit criteria in your own words, list the tasks in order, flag anything in 'Alan provides' that's missing, then start task 1. Small commits."*
-Quality gate: *"Run the §4.8 checklist against the current build at 390×844. Screenshot, list failures, fix them, re-verify. Do not declare the phase done until it passes."*
-Drift check (any session): *"Does anything in the working tree contradict BUILD_PLAN.md? List contradictions before continuing."*
-Phase close: *"Pose me this phase's §12 questions. If my answer is wrong or shallow, explain the concept properly, then re-ask in a new form before marking the phase complete."*
+## 11. Session checklists
+**Phase kickoff:** read §0 and §Phase N. Restate the phase's exit criteria, list the tasks in order, flag anything in "Alan provides" that's missing, then start task 1. Small commits.
+**Quality gate:** run the §4.8 checklist against the current build at 390×844. Screenshot, list failures, fix them, re-verify. The phase isn't done until it passes.
+**Drift check (any session):** does anything in the working tree contradict BUILD_PLAN.md? List contradictions before continuing.
+**Phase close:** answer this phase's §12 questions. If an answer is wrong or shallow, study the concept properly, then answer it again in a new form before marking the phase complete.
 
 ---
 
-## 12. Learning track — Alan is not vibe coding
+## 12. Learning track
 
-**Rule:** at each phase close, Claude Code quizzes Alan on that phase's questions below. Alan answers in his own words *before* the phase is marked done. Wrong or vague → teach, then re-ask differently. These are interview-grade on purpose: by launch, every one of these is a story Alan can tell in a FAANG behavioral/technical screen.
+**Rule:** at each phase close, Alan answers that phase's questions below in his own words *before* the phase is marked done. Wrong or vague → study, then answer again differently. These are interview-grade on purpose: by launch, every one of these is a story Alan can tell in a FAANG behavioral/technical screen.
 
 **Phase 0:** Why does the *format* of a data source (HTML vs JSON vs PDF) dictate ingestion architecture? What makes scrapers brittle, and what's a "data contract"? Why snapshot fixtures instead of testing against the live site?
 **Phase 1:** Explain Row Level Security to someone who's only built Express/FastAPI apps — what tier of code does it eliminate, and what's the tradeoff? Why are migrations checked into git ("schema is code")? What do generated TypeScript types from the DB schema actually prevent?
@@ -1606,4 +1606,4 @@ Anonymous, unmoderated, location-tagged freetext on a campus is the **Yik Yak fa
 Design locked now (this section). Build after the update-posting flow exists and v1 has shipped (see header). **Real-world rewards (dining discounts, SGA partnerships) are explicitly post-traction:** WAU numbers earn that meeting; the meeting doesn't earn the WAU. Nothing in this section creates schema, code, or UI obligations for Phases 2–7.
 
 ---
-*Written July 2026 with Claude (Fable 5). Amend deliberately; drift never.*
+*Written July 2026. Amend deliberately; drift never.*

@@ -6,9 +6,9 @@
 
 ---
 
-## Instructions for Claude Code
+## Instructions for seeding
 
-1. **Do not merge this file with any ChatGPT/web-scraped source.** A second file (`STUDY_SPOTS_RECON_WEB.md`, provenance `web_unverified`) is coming. Every row that reaches `spots` must carry a provenance field. Never let `web_unverified` data overwrite `alan_personal` data.
+1. **Do not merge this file with any web-scraped source.** A second file (`STUDY_SPOTS_RECON_WEB.md`, provenance `web_unverified`) is coming. Every row that reaches `spots` must carry a provenance field. Never let `web_unverified` data overwrite `alan_personal` data.
 2. **`UNKNOWN` means unknown.** Never fill it. Never infer a value from an adjacent field. Every `UNKNOWN` in the outlets column is a real gap that requires a physical walk.
 3. **Do not seed from this file yet.** No coordinates exist for any building below. Report a proposed diff to `docs/DATA_NEEDED.md` first.
 4. **Alan's verbatim text is preserved in Part 3.** If any extracted value in Part 2 looks wrong, check it against the verbatim and flag the discrepancy rather than silently correcting it.
