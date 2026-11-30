@@ -14,9 +14,17 @@ export type ThemeName = "original" | "christmas";
 /** Christmas GritCheck starts on this day of November each year. */
 const CHRISTMAS_START_DAY = 18;
 
-export function activeTheme(now: Date = new Date()): ThemeName {
-  const forced = process.env.THEME;
-  if (forced === "original" || forced === "christmas") return forced;
+/**
+ * Christmas GritCheck COLORS on/off. Off since 2026-11-30 (Alan: back to
+ * Original GritCheck colors; keep the banner as is). The palette, lights and
+ * candy-cane handle stay defined in globals.css — set this to true to bring
+ * them back for the season. The banner greeting follows isChristmasSeason()
+ * and is unaffected.
+ */
+const CHRISTMAS_COLORS_ON = false;
+
+/** Nov 18 through Dec 31, UMBC time. */
+export function isChristmasSeason(now: Date = new Date()): boolean {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: "America/New_York",
     month: "numeric",
@@ -24,8 +32,11 @@ export function activeTheme(now: Date = new Date()): ThemeName {
   }).formatToParts(now);
   const month = Number(parts.find((p) => p.type === "month")?.value);
   const day = Number(parts.find((p) => p.type === "day")?.value);
-  // Season: Nov 18 through Dec 31 (Alan moved the start up from Dec 1 on
-  // 2026-11-18). Back to Original on Jan 1, no deploy needed.
-  const inSeason = month === 12 || (month === 11 && day >= CHRISTMAS_START_DAY);
-  return inSeason ? "christmas" : "original";
+  return month === 12 || (month === 11 && day >= CHRISTMAS_START_DAY);
+}
+
+export function activeTheme(now: Date = new Date()): ThemeName {
+  const forced = process.env.THEME;
+  if (forced === "original" || forced === "christmas") return forced;
+  return CHRISTMAS_COLORS_ON && isChristmasSeason(now) ? "christmas" : "original";
 }

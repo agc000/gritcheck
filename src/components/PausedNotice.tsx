@@ -1,7 +1,7 @@
 import { Mountains_of_Christmas } from "next/font/google";
 
 import { PAUSED_MESSAGE } from "@/lib/paused";
-import { activeTheme } from "@/lib/theme";
+import { isChristmasSeason } from "@/lib/theme";
 
 // Holiday script for the Christmas GritCheck greeting only (§4.1 fonts are
 // untouched elsewhere). next/font self-hosts it, so CSP font-src 'self' holds.
@@ -31,9 +31,10 @@ function ChristmasTree({ className = "" }: { className?: string }) {
 // In-flow notice (not a fixed overlay) so it never fights the map's top bar
 // or the offline pill for the same pixels. --muted on --soft is 6.07:1.
 // In the Christmas theme it opens with a greeting: #ff5a5f on --soft is
-// 4.67:1, so the red clears 4.5:1 even before the large-text allowance.
+// 4.67:1 (5.21:1 on Original's navy --soft), so the red clears 4.5:1.
 export function PausedNotice({ className = "" }: { className?: string }) {
-  const christmas = activeTheme() === "christmas";
+  // Greeting follows the season, not the color theme (colors are off).
+  const christmas = isChristmasSeason();
   return (
     <div
       role="status"
