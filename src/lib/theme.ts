@@ -18,8 +18,7 @@ const CHRISTMAS_START_DAY = 18;
  * Christmas GritCheck COLORS on/off. Off since 2026-11-30 (Alan: back to
  * Original GritCheck colors; keep the banner as is). The palette, lights and
  * candy-cane handle stay defined in globals.css — set this to true to bring
- * them back for the season. The banner greeting follows isChristmasSeason()
- * and is unaffected.
+ * them back for the season.
  */
 const CHRISTMAS_COLORS_ON = false;
 
